@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mary 💖 Mi San Valentín</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 💐 Ramos de rosas grandes */
+.corner {
+    position: fixed;
+    font-size: 85px;
+    opacity: 0.9;
+    z-index: 1;
+}
+.top-left { top: 10px; left: 15px; }
+.top-right { top: 10px; right: 15px; transform: scaleX(-1); }
+.bottom-left { bottom: 10px; left: 15px; }
+.bottom-right { bottom: 10px; right: 15px; transform: scaleX(-1); }
+
+/* 💌 Tarjeta */
+.card {
+    background: rgba(255,255,255,0.96);
+    padding: 40px;
+    border-radius: 30px;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    animation: fadeIn 2s ease;
+    z-index: 3;
+}
+
+h1 {
+    color: #e63946;
+    font-size: 2.3em;
+}
+
+p {
+    color: #444;
+    font-size: 1.05em;
+    line-height: 1.7;
+}
+
+.countdown {
+    font-size: 1.2em;
+    color: #ff4d6d;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.photos img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.icons {
+    font-size: 1.8em;
+    margin: 15px 0;
+}
+
+.btn {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 40px;
+    font-size: 1.1em;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255,77,109,0.5);
+    transition: transform 0.3s;
+}
+.btn:hover { transform: scale(1.1); }
+
+/* ❤️ Corazones */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    color: rgba(255,255,255,0.8);
+    animation: float 7s linear infinite;
+    z-index: 1;
+}
+
+/* 🎈 Globos grandes */
+.balloon {
+    position: absolute;
+    font-size: 55px;
+    animation: balloonFloat 16s linear infinite;
+    opacity: 0.85;
+    z-index: 1;
+}
+
+/* 🌸 Pétalos */
+.petal {
+    position: absolute;
+    font-size: 24px;
+    animation: petalFall 10s linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/* 🦋 Mariposas */
+.butterfly {
+    position: absolute;
+    font-size: 30px;
+    animation: butterflyFly 14s ease-in-out infinite;
+    z-index: 2;
+}
+
+/* Animaciones */
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.4); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+
+@keyframes balloonFloat {
+    0% { transform: translateY(110vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-130vh); opacity: 0; }
+}
+
+@keyframes petalFall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes butterflyFly {
+    0% { transform: translateX(-10vw) translateY(20vh); }
+    50% { transform: translateX(110vw) translateY(40vh); }
+    100% { transform: translateX(-10vw) translateY(60vh); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💐 Ramos de rosas -->
+<div class="corner top-left">💐</div>
+<div class="corner top-right">💐</div>
+<div class="corner bottom-left">💐</div>
+<div class="corner bottom-right">💐</div>
+
+<!-- 🎶 Música -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b34c8fae0.mp3">
+</audio>
+
+<div class="card" id="card">
+    <h1>Mary 💖</h1>
+
+    <p>
+        Cada día contigo es un regalo,
+        pero este 14 de febrero quiero que sea
+        solo nuestro, lleno de amor y recuerdos.
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <div class="photos">
+        <img src="foto1.jpeg">
+        <img src="foto2.jpeg">
+        <img src="foto3.jpeg">
+    </div>
+
+    <div class="icons">🧸 🌹 💖</div>
+
+    <p><strong>
+        Mary… ¿quieres ser mi San Valentín? 💌
+    </strong></p>
+
+    <button class="btn" onclick="aceptar()">Sí, quiero 💕</button>
+</div>
+
+<script>
+function aceptar() {
+    document.getElementById("card").innerHTML = `
+        <h1>Te amo, Mary 💍</h1>
+        <p>
+            Gracias por decir que sí.
+            Prometo cuidarte, respetarte
+            y amarte en cada detalle,
+            hoy y todos los días.
+        </p>
+        <div class="icons">💐🦋💖✨</div>
+    `;
+}
+
+/* ❤️ Corazones */
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+}, 300);
+
+/* 🎈 Globos */
+setInterval(() => {
+    const b = document.createElement("div");
+    b.className = "balloon";
+    b.innerHTML = "🎈";
+    b.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 16000);
+}, 2000);
+
+/* 🌸 Pétalos */
+setInterval(() => {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.innerHTML = "🌸";
+    p.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 10000);
+}, 400);
+
+/* 🦋 Mariposas */
+setInterval(() => {
+    const btf = document.createElement("div");
+    btf.className = "butterfly";
+    btf.innerHTML = "🦋";
+    document.body.appendChild(btf);
+    setTimeout(() => btf.remove(), 14000);
+}, 3000);
+
+/* ⏳ Cuenta regresiva */
+const targetDate = new Date("February 14, 2026 00:00:00").getTime();
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `Faltan ${days} días ${hours}h ${minutes}m ${seconds}s 💖`;
+}, 1000);
+</script>
+
+</body>
+</html>
